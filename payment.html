@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To'lov sahifasi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: url(images/arslon.jpg);
+            background-size: cover;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .payment-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 30px;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            padding: 30px;
+            text-align: center;
+            color: white;
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+
+        .booking-info, .form-section, .payment-methods {
+            flex: 1;
+        }
+
+        .booking-info {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 16px;
+            padding: 25px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .info-row:last-child {
+            margin-bottom: 0;
+            font-weight: 700;
+            font-size: 1.1em;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .form-section h3, .payment-methods h3 {
+            font-size: 1.3em;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-section h3::before { content: '👤'; font-size: 1.2em; }
+        .payment-methods h3::before { content: '💳'; font-size: 1.2em; }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1em;
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .payment-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+          }
+          
+          .payment-btn {
+            aspect-ratio: 1;
+            border: 3px solid #e0e0e0;
+            border-radius: 16px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+          }
+          
+          .payment-btn img {
+            width: 40%;
+            height: 40%;
+            object-fit: cover;
+            display: block;
+          }
+          
+          .payment-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border-color: #4facfe;
+          }
+          
+          .payment-btn.selected {
+            border-color: #4facfe;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+          }
+          
+          .payment-btn.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 5px;
+            right: 8px;
+            font-size: 0.8em;
+            color: white;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+          
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .payment-container { flex-direction: column; height: auto; }
+        }
+
+        .success-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .success-message {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 400px;
+        }
+
+        .success-icon { font-size: 4em; color: #4CAF50; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="payment-container">
+        <div>
+            <div class="header">
+                <h1>Oybek Travel</h1>
+                <p>To'lov qismi:</p>
+            </div>
+            <div class="booking-info">
+                <h3>Buyurtma ma'lumotlari</h3>
+                <div class="info-row"><span>Joy:</span><span id="location">-</span></div>
+                <div class="info-row"><span>Sana:</span><span id="date">-</span></div>
+                <div class="info-row"><span>Davomiyligi:</span><span id="duration">-</span></div>
+                <div class="info-row"><span>Umumiy narx:</span><span id="totalPrice">-</span></div>
+                <div class="info-row"><span>To'lanadigan miqdor (50%):</span><span id="payAmount">-</span></div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>Ma'lumotlarni to'ldiring</h3>
+            <div class="form-group">
+                <label for="fullName">To'liq ism *</label>
+                <input type="text" id="fullName" name="fullName" required placeholder="Ismingizni kiriting">
+            </div>
+            <div class="form-group">
+                <label for="phone">Telefon raqami *</label>
+                <input type="tel" id="phone" name="phone" required placeholder="+998 90 123 45 67">
+            </div>
+            <div class="form-group">
+                <label for="email">Email manzili *</label>
+                <input type="email" id="email" name="email" required placeholder="example@gmail.com">
+            </div>
+        </div>
+
+        <div class="payment-methods">
+            <h3>To'lov usulini tanlang</h3>
+            <div class="payment-buttons">
+                <div class="payment-btn" data-method="uzcard" onclick="selectPayment('uzcard')">
+                    <img src="images/clickuz.png" alt="UzCard">
+                </div>
+                <div class="payment-btn" data-method="payme" onclick="selectPayment('payme')">
+                    <img src="images/payme.png" alt="Payme">
+                </div>
+                <div class="payment-btn" data-method="visa" onclick="selectPayment('visa')">
+                    <img src="images/visa.png" alt="Visa">
+                </div>
+            </div>
+            <button class="submit-btn" onclick="processPayment()">💳 To'lovni amalga oshirish</button>
+        </div>
+    </div>
+
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-message">
+            <div class="success-icon">✅</div>
+            <h2>To'lov muvaffaqiyatli!</h2>
+            <p>Sizning to'lovingiz qabul qilindi. Tez orada bog'lanamiz.</p>
+        </div>
+    </div>
+
+    <script>
+        let selectedPaymentMethod = '';
+        let bookingData = {
+            location: 'Toshkent',
+            date: '2025-08-06',
+            duration: '2 soat',
+            price: 200000
+        };
+
+        function selectPayment(method) {
+            selectedPaymentMethod = method;
+            document.querySelectorAll('.payment-btn').forEach(btn => btn.classList.remove('selected'));
+            document.querySelector(`[data-method="${method}"]`).classList.add('selected');
+        }
+
+        function validateForm() {
+            const fullName = document.getElementById('fullName').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const email = document.getElementById('email').value.trim();
+            if (!fullName || !phone || !email.includes('@') || !selectedPaymentMethod) {
+                alert('Iltimos, barcha maydonlarni to\'g\'ri to\'ldiring va to\'lov usulini tanlang!');
+                return false;
+            }
+            return true;
+        }
+
+        function processPayment() {
+            if (!validateForm()) return;
+            const button = document.querySelector('.submit-btn');
+            const originalText = button.innerHTML;
+            button.innerHTML = '⏳ To\'lov amalga oshirilmoqda...';
+            button.disabled = true;
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.disabled = false;
+                document.getElementById('successOverlay').style.display = 'flex';
+                setTimeout(() => document.getElementById('successOverlay').style.display = 'none', 3000);
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
